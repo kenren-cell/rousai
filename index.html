@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>振込先情報</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div id="app" class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-8 space-y-6">
+        <!-- ヘッダー部分 -->
+        <header class="text-center">
+            <h1 class="text-3xl font-bold text-gray-800">振込先情報</h1>
+            <p class="mt-2 text-gray-600">労災保険料は下記までお振込みをお願いいたします。</p>
+        </header>
+
+        <!-- 振込先情報セクション -->
+        <section id="payment-info" class="space-y-4">
+            <div class="bg-blue-50 border-l-4 border-blue-400 text-blue-800 p-4 rounded-lg" role="alert">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <p class="font-medium">ご注意</p>
+                        <p class="text-sm">ご不明な点等ございましたら、山梨県建設組合連合会（☎055-232-8845）までご連絡ください</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 銀行情報カード -->
+            <div id="bank-info" class="bg-white border border-gray-200 rounded-xl shadow-md p-6 space-y-4">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-university text-3xl text-gray-500"></i>
+                    <h2 class="text-xl font-semibold text-gray-800">銀行振込</h2>
+                </div>
+
+                <!-- 金融機関名 -->
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">金融機関名</p>
+                    <p id="bank-name" class="text-lg font-bold text-gray-900">山梨信用金庫</p>
+                </div>
+                <!-- 支店名 -->
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">支店名</p>
+                    <p id="branch-name" class="text-lg font-bold text-gray-900">本店</p>
+                </div>
+                <!-- 口座種別 -->
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">口座種別</p>
+                    <p id="account-type" class="text-lg font-bold text-gray-900">普通</p>
+                </div>
+                <!-- 口座番号 -->
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">口座番号</p>
+                    <div class="flex items-center justify-between bg-gray-50 p-2 rounded-lg">
+                        <p id="account-number" class="text-lg font-bold text-gray-900">0031941</p>
+                        <button id="copy-account-btn" class="text-gray-500 hover:text-gray-900 transition-colors">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- 口座名義 -->
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">口座名義</p>
+                    <p id="account-holder" class="text-lg font-bold text-gray-900">全建総連山梨県建設労働保険組合</p>
+                </div>
+                <!-- 組合長名 -->
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">組合長名</p>
+                    <p id="manager-name" class="text-lg font-bold text-gray-900">関戸 務</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- メッセージボックス -->
+        <div id="message-box" class="fixed inset-x-0 bottom-4 w-11/12 mx-auto max-w-sm p-4 bg-green-500 text-white rounded-lg shadow-lg text-center transition-opacity duration-300 opacity-0 transform translate-y-full">
+            コピーしました！
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const copyBtn = document.getElementById('copy-account-btn');
+            const accountNumberElement = document.getElementById('account-number');
+            const messageBox = document.getElementById('message-box');
+            
+            // 口座番号をクリップボードにコピーする機能
+            copyBtn.addEventListener('click', () => {
+                const textToCopy = accountNumberElement.textContent;
+                
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                // メッセージボックスを表示
+                messageBox.classList.remove('opacity-0', 'translate-y-full');
+                messageBox.classList.add('opacity-100', 'translate-y-0');
+
+                // 2秒後にメッセージボックスを非表示
+                setTimeout(() => {
+                    messageBox.classList.remove('opacity-100', 'translate-y-0');
+                    messageBox.classList.add('opacity-0', 'translate-y-full');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
